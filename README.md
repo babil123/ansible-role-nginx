@@ -1,38 +1,64 @@
-Role Name
-=========
+# Ansible Role: Nginx
 
-A brief description of the role goes here.
+This Ansible role installs and configures **Nginx** on a Linux server.  
+It ensures the Nginx package is present, the service is running, and enabled on boot.
 
-Requirements
-------------
+---
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+## 🧩 Role Structure
 
-Role Variables
---------------
+nginx/
+├── defaults/ # Default variables for the role
+├── files/ # Files to be copied to the target machine
+├── handlers/ # Restart/reload service triggers
+├── meta/ # Role metadata (author info, dependencies)
+├── tasks/ # Main list of tasks (where the installation happens)
+├── templates/ # Jinja2 templates for configuration files
+├── tests/ # Test playbook for role validation
+└── vars/ # Additional variable
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
 
-Dependencies
-------------
+---
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+## ⚙️ Requirements
 
-Example Playbook
-----------------
+- Supported OS: Amazon Linux, CentOS, Ubuntu, or Debian  
+- Ansible version: 2.9+  
+- Root or sudo privileges on the target machine  
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+---
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+## 🚀 Role Variables
 
-License
--------
+Currently, no custom variables are required.  
+You can extend the role later to include:
+```yaml
+nginx_port: 80
+nginx_service_name: nginx
 
-BSD
+---
+- name: Install and Start Nginx using Role
+  hosts: all
+  become: yes
+  roles:
+    - nginx
 
-Author Information
-------------------
+[web]
+localhost ansible_connection=local
 
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+
+ansible-playbook -i inventory.yml test.yml
+
+
+🧰 Author
+
+Babil Babu
+GitHub: babil123
+
+📄 License
+
+MIT License
+
+
+---
+
